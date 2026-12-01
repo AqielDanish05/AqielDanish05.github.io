@@ -1,0 +1,3 @@
+*.html linguist-detectable=true linguist-generated=false
+*.css linguist-detectable=true linguist-generated=false
+*.js linguist-detectable=true linguist-generated=false
