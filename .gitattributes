@@ -1,5 +1,5 @@
 
-*.html linguist-language=HTML linguist-detectable=true linguist-generated=false linguist-vendored=false
-*.css linguist-language=CSS linguist-detectable=true linguist-generated=false linguist-vendored=false
-*.js linguist-language=JavaScript linguist-detectable=true linguist-generated=false linguist-vendored=false
+
+style.css linguist-language=CSS linguist-detectable=true -linguist-generated -linguist-vendored
+script.js linguist-language=JavaScript linguist-detectable=true -linguist-generated -linguist-vendored
 
