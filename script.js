@@ -4,12 +4,16 @@ function updateClock() {
     const clock=document.getElementById('clock');
     if(!clock)return;
     clock.textContent=now.toLocaleTimeString('en-MY', {
-        timeZone:'Asia/Kuala_Lumpur',hour12:false
+        timeZone:'Asia/Kuala_Lumpur',hour12:true
     });
     document.getElementById('date').textContent=now.toLocaleDateString('en-MY', {
         timeZone:'Asia/Kuala_Lumpur',dateStyle:'full'
     });
-    const hour=Number(clock.textContent.split(':')[0]);
+    const hour = Number(now.toLocaleString('en-GB', {
+    timeZone: 'Asia/Kuala_Lumpur',
+    hour: '2-digit',
+    hourCycle: 'h23'
+}));
     document.getElementById('greeting').textContent=hour<12?'GOOD MORNING':hour<18?'GOOD AFTERNOON':'GOOD EVENING';
 }
 updateClock();
