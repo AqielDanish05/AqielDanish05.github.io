@@ -319,3 +319,58 @@ a:focus-visible,button:focus-visible,input:focus-visible {
 #about .gallery a:nth-child(2) img {
     object-position: 50% 11%;
 }
+
+/* Scrolling Text Animation */
+.welcome-scroll {
+    overflow: hidden;
+    background: #202c3d;
+    border: 1px solid #35465d;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    padding: 10px 0;
+    color: #b9d2f2;
+    font-weight: bold;
+}
+
+.welcome-scroll span {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: welcome-slide 18s linear infinite;
+}
+
+.welcome-scroll:hover span {
+    animation-play-state: paused;
+}
+
+@keyframes welcome-slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+/* Typing Effect */
+h1 .typing-name {
+    color: inherit;
+}
+
+.typing-name.is-typing {
+    border-right: 2px solid #9fc5f4;
+    animation: typing-cursor .8s step-end infinite;
+}
+
+@keyframes typing-cursor {
+    50% { border-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-scroll span {
+        animation: none;
+        padding: 0 12px;
+        white-space: normal;
+    }
+
+    .typing-name.is-typing {
+        animation: none;
+        border: 0;
+    }
+}
