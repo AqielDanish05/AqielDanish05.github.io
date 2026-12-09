@@ -68,26 +68,34 @@ if(form)form.addEventListener('submit',function(event) {
     }
     location.href='mailto:aqieldanish050310@gmail.com?subject='+encodeURIComponent('Portfolio message from '+data.get('name'))+'&body='+encodeURIComponent(data.get('message')+'\nFrom: '+data.get('email'));
 });
-// Typing effect on Home Page
+// Repeating Typing Effect on Home Page
 const typingName = document.getElementById('typing-name');
 
 if (typingName && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const fullName = typingName.textContent;
     let position = 0;
+    let deleting = false;
 
-    typingName.textContent = '';
     typingName.classList.add('is-typing');
 
     function typeName() {
-        position++;
         typingName.textContent = fullName.slice(0, position);
 
-        if (position < fullName.length) {
-            setTimeout(typeName, 140);
-        } else {
-            typingName.classList.remove('is-typing');
+        if (!deleting && position === fullName.length) {
+            deleting = true;
+            setTimeout(typeName, 2000);
+            return;
         }
+
+        if (deleting && position === 0) {
+            deleting = false;
+            setTimeout(typeName, 500);
+            return;
+        }
+
+        position += deleting ? -1 : 1;
+        setTimeout(typeName, deleting ? 80 : 140);
     }
 
-    setTimeout(typeName, 300);
+    typeName();
 }
